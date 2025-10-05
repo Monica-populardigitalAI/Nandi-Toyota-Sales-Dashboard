@@ -129,16 +129,16 @@ const Dashboard = () => {
       {/* Metrics Cards */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {metricsCards.map((metric, index) => (
-          <Card key={index} data-testid={`metric-${metric.title.toLowerCase().replace(/\s+/g, '-')}`} className="glass-card border-white/10 card-hover">
+          <Card key={`metric-${index}-${metric.title}`} data-testid={`metric-${metric.title.toLowerCase().replace(/\s+/g, '-')}`} className="glass-card border-white/10 card-hover">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-300">{metric.title}</p>
-                  <p className="text-3xl font-bold text-white">{metric.value}</p>
-                  <p className="text-sm text-green-400 flex items-center mt-1">
+                  <div className="text-sm font-medium text-gray-300">{metric.title}</div>
+                  <div className="text-3xl font-bold text-white">{metric.value}</div>
+                  <div className="text-sm text-green-400 flex items-center mt-1">
                     <TrendingUp className="h-4 w-4 mr-1" />
                     {metric.change}
-                  </p>
+                  </div>
                 </div>
                 <div className={`p-3 rounded-full ${metric.color}/20`}>
                   <metric.icon className={`h-6 w-6 text-white`} />
