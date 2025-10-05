@@ -180,7 +180,7 @@ const OutletView = () => {
           
           return (
             <Card 
-              key={index}
+              key={`outlet-${index}-${outlet.outlet}`}
               data-testid={`outlet-card-${outlet.outlet.toLowerCase().replace(/\s+/g, '-')}`}
               className="glass-card border-white/10 card-hover cursor-pointer"
               onClick={() => handleOutletClick(outlet.outlet)}
