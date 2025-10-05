@@ -163,43 +163,57 @@ const Dashboard = () => {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={monthlyData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-                <XAxis 
-                  dataKey="month" 
-                  stroke="#9ca3af"
-                  fontSize={12}
-                  tickFormatter={(value) => {
-                    const month = new Date(value + '-01').toLocaleDateString('en', { month: 'short' });
-                    return month;
-                  }}
-                />
-                <YAxis stroke="#9ca3af" fontSize={12} />
-                <Tooltip 
-                  contentStyle={{
-                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                    border: 'none',
-                    borderRadius: '8px',
-                    color: 'white'
-                  }}
-                />
-                <Bar 
-                  dataKey="target" 
-                  fill="#64748b" 
-                  name="Target"
-                  radius={[4, 4, 0, 0]}
-                />
-                <Bar 
-                  dataKey="actual" 
-                  fill="#3b82f6" 
-                  name="Actual"
-                  radius={[4, 4, 0, 0]}
-                  onClick={(data) => handleMonthClick(data.month)}
-                  style={{ cursor: 'pointer' }}
-                />
-              </BarChart>
-            </ResponsiveContainer>
+            {monthlyData && monthlyData.length > 0 ? (
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={monthlyData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+                  <XAxis 
+                    dataKey="month" 
+                    stroke="#9ca3af"
+                    fontSize={12}
+                    tickFormatter={(value) => {
+                      try {
+                        const month = new Date(value + '-01').toLocaleDateString('en', { month: 'short' });
+                        return month;
+                      } catch {
+                        return value;
+                      }
+                    }}
+                  />
+                  <YAxis stroke="#9ca3af" fontSize={12} />
+                  <Tooltip 
+                    contentStyle={{
+                      backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                      border: 'none',
+                      borderRadius: '8px',
+                      color: 'white'
+                    }}
+                  />
+                  <Bar 
+                    dataKey="target" 
+                    fill="#64748b" 
+                    name="Target"
+                    radius={[4, 4, 0, 0]}
+                  />
+                  <Bar 
+                    dataKey="actual" 
+                    fill="#3b82f6" 
+                    name="Actual"
+                    radius={[4, 4, 0, 0]}
+                    onClick={(data) => handleMonthClick(data.month)}
+                    style={{ cursor: 'pointer' }}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="flex items-center justify-center h-[300px] text-gray-400">
+                <div className="text-center">
+                  <BarChart className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                  <p>No data available</p>
+                  <p className="text-sm">Upload data to see charts</p>
+                </div>
+              </div>
+            )}
           </CardContent>
         </Card>
 
