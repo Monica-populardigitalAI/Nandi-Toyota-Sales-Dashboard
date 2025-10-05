@@ -134,42 +134,52 @@ const OutletView = () => {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={400}>
-            <BarChart data={outletData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-              <XAxis 
-                dataKey="outlet" 
-                stroke="#9ca3af"
-                fontSize={11}
-                angle={-45}
-                textAnchor="end"
-                height={100}
-              />
-              <YAxis stroke="#9ca3af" fontSize={12} />
-              <Tooltip 
-                contentStyle={{
-                  backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                  border: 'none',
-                  borderRadius: '8px',
-                  color: 'white'
-                }}
-              />
-              <Bar 
-                dataKey="target" 
-                fill="#64748b" 
-                name="Target"
-                radius={[4, 4, 0, 0]}
-              />
-              <Bar 
-                dataKey="actual" 
-                fill="#3b82f6" 
-                name="Actual"
-                radius={[4, 4, 0, 0]}
-                onClick={(data) => handleOutletClick(data.outlet)}
-                style={{ cursor: 'pointer' }}
-              />
-            </BarChart>
-          </ResponsiveContainer>
+          {outletData && outletData.length > 0 ? (
+            <ResponsiveContainer width="100%" height={400}>
+              <BarChart data={outletData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+                <XAxis 
+                  dataKey="outlet" 
+                  stroke="#9ca3af"
+                  fontSize={11}
+                  angle={-45}
+                  textAnchor="end"
+                  height={100}
+                />
+                <YAxis stroke="#9ca3af" fontSize={12} />
+                <Tooltip 
+                  contentStyle={{
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    border: 'none',
+                    borderRadius: '8px',
+                    color: 'white'
+                  }}
+                />
+                <Bar 
+                  dataKey="target" 
+                  fill="#64748b" 
+                  name="Target"
+                  radius={[4, 4, 0, 0]}
+                />
+                <Bar 
+                  dataKey="actual" 
+                  fill="#3b82f6" 
+                  name="Actual"
+                  radius={[4, 4, 0, 0]}
+                  onClick={(data) => handleOutletClick(data.outlet)}
+                  style={{ cursor: 'pointer' }}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          ) : (
+            <div className="flex items-center justify-center h-[400px] text-gray-400">
+              <div className="text-center">
+                <Store className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                <p>No outlet data available</p>
+                <p className="text-sm">Upload outlet and target data to see performance</p>
+              </div>
+            </div>
+          )}
         </CardContent>
       </Card>
 
