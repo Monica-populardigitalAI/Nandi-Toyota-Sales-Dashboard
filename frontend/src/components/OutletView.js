@@ -23,9 +23,10 @@ const OutletView = () => {
     setLoading(true);
     try {
       const response = await axios.get(`${API}/dashboard/outlet-performance?year=${year}&month=${month}`);
-      setOutletData(response.data);
+      setOutletData(response.data || []);
     } catch (error) {
       console.error('Error fetching outlet data:', error);
+      setOutletData([]);
     }
     setLoading(false);
   };
